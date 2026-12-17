@@ -10,6 +10,7 @@ import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
 type Event = {
+    id: string;
     date: string;
     month: string;
     title: string;
@@ -28,6 +29,7 @@ export default function EventHomePage() {
             eventsRef,
             (snapshot) => {
                 const eventsData = snapshot.docs.map((doc) => ({
+                    id: doc.id,
                     date: doc.data().date ?? "",
                     month: doc.data().month ?? "",
                     title: doc.data().title ?? "",
@@ -109,7 +111,7 @@ export default function EventHomePage() {
                             <div className="flex flex-col justify-between p-6 sm:p-7">
                                 <div>
                                     <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#008000]">
-                                     Event
+                                        Event
                                     </p>
 
                                     <h2 className="font-bold leading-snug sm:text-2xl">
@@ -136,10 +138,10 @@ export default function EventHomePage() {
                                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#008000]">
                                             <ChevronsRight className="h-4 w-4" />
                                         </span>
-                                        <Link href="/gallery">
+
+                                        <Link href={`/events/${event.id}`}>
                                             Event Details
                                         </Link>
-
                                     </Button>
                                 </div>
                             </div>
