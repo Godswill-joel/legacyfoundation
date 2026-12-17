@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/lib/firebase";
 import { doc, onSnapshot } from "firebase/firestore";
@@ -28,7 +28,8 @@ type EventItem = {
 };
 
 export default function EventDetails() {
-    const { id } = useParams<{ id: string }>();
+    const searchParams = useSearchParams();
+    const id = searchParams.get("id");
 
     const [event, setEvent] = useState<EventItem | null>(null);
     const [loading, setLoading] = useState(true);

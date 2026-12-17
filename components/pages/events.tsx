@@ -139,8 +139,8 @@ export default function EventHomePage() {
                                             <ChevronsRight className="h-4 w-4" />
                                         </span>
 
-                                        <Link href={`/events/${event.id}`}>
-                                            Event Details
+                                        <Link href={`/events?id=${event.id}`}>
+                                            View Event
                                         </Link>
                                     </Button>
                                 </div>
